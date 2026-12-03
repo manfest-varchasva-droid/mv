@@ -1,0 +1,67 @@
+.section {
+  position: relative;
+  padding: clamp(36px, 5vw, 64px) 0;
+  scroll-margin-top: 112px;
+  background: #151020;
+  color: #fff;
+  border-top: 1px solid rgba(201, 124, 255, .3);
+  border-bottom: 1px solid rgba(201, 124, 255, .22);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.copy { max-width: 620px; }
+.copy h2 {
+  margin: 0 0 12px;
+  font-size: clamp(30px, 3.5vw, 44px);
+  line-height: 1.12;
+  letter-spacing: -.03em;
+}
+.copy p { margin: 0; color: #e4dceb; font-size: 16px; line-height: 1.6; }
+.copy .note { margin-top: 5px; color: #c8bed5; font-size: 14px; }
+
+.contacts { display: flex; flex: 0 0 auto; gap: 26px; }
+.contact { display: flex; flex-direction: column; gap: 9px; padding: 10px 0; }
+.contact > span { color: #e0b6fb; font-size: 14px; font-weight: 700; }
+.contact strong { font-size: 20px; line-height: 1.3; font-variant-numeric: tabular-nums; }
+.contact strong span { display: inline-block; margin-left: 5px; color: #dba3ff; font-size: 17px; }
+.contact:hover strong { color: #e2b7ff; }
+.contact:focus-visible, .shortcut:focus-visible { outline: 3px solid #f6c4ff; outline-offset: 5px; }
+
+.shortcut {
+  position: fixed;
+  z-index: 45;
+  right: 24px;
+  bottom: max(20px, env(safe-area-inset-bottom));
+  display: inline-flex;
+  align-items: center;
+  gap: 15px;
+  min-height: 46px;
+  padding: 12px 20px;
+  border: 1px solid rgba(255, 255, 255, .3);
+  border-radius: 999px;
+  background: #dba3ff;
+  color: #180a24;
+  font-size: 14px;
+  font-weight: 800;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .28);
+  text-decoration: none;
+}
+.shortcut:hover { background: #e6baff; }
+
+@media (max-width: 900px) {
+  .inner { align-items: flex-start; flex-direction: column; gap: 22px; }
+  .contacts { gap: clamp(24px, 8vw, 60px); }
+}
+@media (max-width: 480px) {
+  .contacts { width: 100%; justify-content: space-between; gap: 16px; }
+  .contact strong { font-size: 18px; }
+  .contact strong span { display: none; }
+  .shortcut { right: 16px; bottom: max(16px, env(safe-area-inset-bottom)); padding: 11px 17px; }
+}
+@media print { .shortcut { display: none; } }
