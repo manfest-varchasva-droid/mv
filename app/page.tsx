@@ -13,6 +13,7 @@ import titleFix from "./home-title-fix.module.css";
 import cinematic from "./home-cinematic.module.css";
 import { CinematicHero } from "@/components/CinematicHero";
 import { FestivalDiscover } from "@/components/FestivalDiscover";
+import { SponsorCall } from "@/components/SponsorCall";
 
 export const metadata: Metadata = {
   alternates: {
@@ -61,6 +62,7 @@ export default function HomePage() {
       <CinematicHero className={`${styles.loveloHero} ${titleFix.titlePaintFix} ${cinematic.cinematicHero}`}>
         <Hero />
       </CinematicHero>
+      <SponsorCall />
       <Headliners />
       <LeadersExpress />
       <OverTheYears />
