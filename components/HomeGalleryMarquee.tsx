@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { ResponsiveImage } from "@/components/ResponsiveImage";
 import Link from "next/link";
 import { SectionTitle } from "@/components/SectionTitle";
 import styles from "./home-gallery-marquee.module.css";
@@ -51,12 +51,11 @@ export function HomeGalleryMarquee() {
         <div className={styles.track}>
           {movingPhotos.map((file, index) => (
             <div className={styles.item} key={`${file}-${index}`} aria-hidden={index >= galleryPhotos.length}>
-              <Image
+              <ResponsiveImage
                 src={`/gallery/${file}`}
                 alt={index < galleryPhotos.length ? "Manfest-Varchasva gallery moment" : ""}
                 fill
                 sizes="(max-width: 700px) 72vw, 360px"
-                quality={68}
               />
             </div>
           ))}

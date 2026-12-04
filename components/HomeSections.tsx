@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { ResponsiveImage } from "@/components/ResponsiveImage";
 import Link from "next/link";
 import {
   galleryImages,
@@ -16,13 +17,12 @@ import { AnimatedNumber } from "@/components/AnimatedNumber";
 export function Hero() {
   return (
     <section className="hero">
-      <Image
+      <ResponsiveImage
         src={site.heroImage}
         alt=""
         fill
         sizes="100vw"
-        quality={72}
-        preload
+        loading="eager"
         fetchPriority="high"
         aria-hidden="true"
         style={{ objectFit: "cover", objectPosition: "center" }}
@@ -33,7 +33,7 @@ export function Hero() {
       <div className="hero-cinematic-wash" aria-hidden="true" />
 
       <div className="hero-content page-shell">
-        <Image className="hero-logo" src="/mv-logo.svg" alt="Manfest Varchasva" width={92} height={92} priority />
+        <Image className="hero-logo" src="/mv-logo.svg" alt="Manfest Varchasva" width={92} height={92} loading="eager" fetchPriority="high" />
         <div className="hero-kicker">
           <span className="hero-kicker-main">IIM LUCKNOW’S</span>
           <small>ANNUAL BUSINESS, CULTURAL AND SPORTS FEST</small>
@@ -88,12 +88,11 @@ export function Headliners() {
         <HorizontalScroller className="headliner-grid" ariaLabel="Past Manfest-Varchasva headliners">
           {headliners.map((artist, index) => (
             <article className="headliner-card" key={artist.name}>
-              <Image
+              <ResponsiveImage
                 src={artist.image}
                 alt={artist.name}
                 fill
                 sizes="(max-width: 700px) 78vw, 350px"
-                quality={75}
                 className={`headliner-photo${index < 3 || artist.name === "Javed Ali" || artist.name === "Vishal & Shekhar" || artist.name === "Jubin Nautiyal" ? " final-crop" : ""}`}
               />
               <div className="card-gradient" />
@@ -130,7 +129,7 @@ export function LeadersExpress() {
             <article className="speaker-card" key={speaker.name}>
               <div className={`speaker-image${speaker.name === "Justice D.Y. Chandrachud" || speaker.name === "Kapil Dev" || speaker.name === "Ashish Vidyarthi" ? " speaker-image-final" : ""}${speaker.name === "Dr. A.P.J. Abdul Kalam" ? " speaker-image-apj" : ""}`} data-b6-trigger>
                 <div className="b6-speaker-photo-layer" data-b6-parallax={index < 3 ? "card" : undefined}>
-                  <Image
+                  <ResponsiveImage
                     src={speaker.image}
                     alt={speaker.name}
                     fill
