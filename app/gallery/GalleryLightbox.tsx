@@ -2,9 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import styles from "./gallery.module.css";
+import type { ResponsivePhoto } from "@/lib/responsive-images";
 
 type GalleryLightboxProps = {
-  photos: string[];
+  photos: (ResponsivePhoto & { file: string })[];
 };
 
 function getAlt(file: string, index: number) {
@@ -97,7 +98,7 @@ export function GalleryLightbox({ photos }: GalleryLightboxProps) {
   return (
     <>
       <div className={`page-shell ${styles.galleryGrid}`}>
-        {photos.map((file, index) => (
+        {photos.map(({ file, ...image }, index) => (
           <figure className={styles.galleryItem} key={file} data-b6-trigger>
             <button
               type="button"
@@ -107,7 +108,8 @@ export function GalleryLightbox({ photos }: GalleryLightboxProps) {
             >
               <span className="b6-gallery-photo-layer" data-b6-parallax={index < 6 ? "gallery" : undefined}>
                 <img
-                  src={`/gallery/${file}`}
+                  {...image}
+                  sizes="(max-width: 560px) calc(100vw - 40px), (max-width: 900px) calc((100vw - 54px) / 2), (max-width: 1220px) calc((100vw - 72px) / 3), 383px"
                   alt={getAlt(file, index)}
                   loading={index < 3 ? "eager" : "lazy"}
                   fetchPriority={index < 3 ? "high" : "auto"}
@@ -156,8 +158,10 @@ export function GalleryLightbox({ photos }: GalleryLightboxProps) {
 
             <img
               className={styles.lightboxImage}
-              src={`/gallery/${photos[activeIndex]}`}
-              alt={getAlt(photos[activeIndex], activeIndex)}
+              src={photos[activeIndex].src}
+              width={photos[activeIndex].width}
+              height={photos[activeIndex].height}
+              alt={getAlt(photos[activeIndex].file, activeIndex)}
               draggable={false}
             />
 

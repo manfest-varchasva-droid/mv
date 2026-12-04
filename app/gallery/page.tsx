@@ -1,6 +1,7 @@
 import { GalleryLightbox } from "./GalleryLightbox";
 import styles from "./gallery.module.css";
 import { BreadcrumbJsonLd } from "@/components/BreadcrumbJsonLd";
+import { responsivePhoto } from "@/lib/responsive-images";
 
 export const metadata = {
   title: "Fest Gallery & Concert Photos at IIM Lucknow",
@@ -70,7 +71,7 @@ export default function GalleryPage() {
       </section>
 
       <section className={styles.gallerySection}>
-        <GalleryLightbox photos={galleryPhotos} />
+        <GalleryLightbox photos={galleryPhotos.map(file => ({ file, ...responsivePhoto(`/gallery/${file}`) }))} />
       </section>
     </>
   );

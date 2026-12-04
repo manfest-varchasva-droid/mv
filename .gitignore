@@ -9,3 +9,5 @@ dist
 .vercel
 
 *.tsbuildinfo
+.generated/
+public/_responsive/

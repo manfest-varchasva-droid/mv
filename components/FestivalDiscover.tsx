@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { ResponsiveImage } from "@/components/ResponsiveImage";
 import styles from "@/app/festival-topics.module.css";
 
 const journeys = [
@@ -44,7 +44,7 @@ export function FestivalDiscover() {
         <div className={styles.grid}>
           {journeys.map((item) => (
             <a className={styles.topicCard} href={item.href} key={item.href} data-stabilize-nav-target>
-              <Image src={item.image} alt={item.alt} fill sizes="(max-width: 620px) 100vw, (max-width: 850px) 50vw, 33vw" />
+              <ResponsiveImage src={item.image} alt={item.alt} fill sizes="(max-width: 620px) 100vw, (max-width: 850px) 50vw, 33vw" />
               <span className={styles.smallCaps}>{item.kicker}</span>
               <h3>{item.title}</h3>
               <p>{item.description}</p>
