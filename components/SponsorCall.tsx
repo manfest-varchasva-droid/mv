@@ -1,4 +1,5 @@
 import styles from './sponsor-call.module.css';
+import { SponsorLinkLanding } from './SponsorLinkLanding';
 
 function ArrowIcon() {
   return (
@@ -11,6 +12,7 @@ function ArrowIcon() {
 export function SponsorCall() {
   return (
     <>
+      <SponsorLinkLanding />
       <a className={styles.shortcut} href="#sponsor-call" data-sponsorship-action="open">
         Call for sponsors <span className={styles.shortcutArrow}><ArrowIcon /></span>
       </a>
