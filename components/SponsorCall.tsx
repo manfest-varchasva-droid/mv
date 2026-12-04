@@ -11,7 +11,7 @@ function ArrowIcon() {
 export function SponsorCall() {
   return (
     <>
-      <a className={styles.shortcut} href="#sponsor-call">
+      <a className={styles.shortcut} href="#sponsor-call" data-sponsorship-action="open">
         Call for sponsors <span className={styles.shortcutArrow}><ArrowIcon /></span>
       </a>
       <section className={styles.section} id="sponsor-call" aria-labelledby="sponsor-call-title">
@@ -22,11 +22,11 @@ export function SponsorCall() {
             <p className={styles.note}>For sponsorship enquiries, get in touch with our team.</p>
           </div>
           <div className={styles.contacts} aria-label="Sponsorship contacts">
-            <a href="tel:+917999628016" className={styles.contact}>
+            <a href="tel:+917999628016" className={styles.contact} data-sponsorship-action="rishi">
               <span className={styles.contactCopy}><span>Rishi</span><strong>7999628016</strong></span>
               <span className={styles.contactArrow}><ArrowIcon /></span>
             </a>
-            <a href="tel:+918787251224" className={styles.contact}>
+            <a href="tel:+918787251224" className={styles.contact} data-sponsorship-action="ananya">
               <span className={styles.contactCopy}><span>Ananya</span><strong>8787251224</strong></span>
               <span className={styles.contactArrow}><ArrowIcon /></span>
             </a>
