@@ -15,12 +15,24 @@ import { CinematicHero } from "@/components/CinematicHero";
 import { FestivalDiscover } from "@/components/FestivalDiscover";
 import { SponsorCall } from "@/components/SponsorCall";
 
+const homeDescription = "Manfest-Varchasva 2027 at IIM Lucknow, 5–7 February: competitions, concerts, culture and sports. Explore events and enquire about festival sponsorship.";
+
 export const metadata: Metadata = {
+  description: homeDescription,
   alternates: {
     canonical: "/",
   },
   openGraph: {
+    title: "Manfest-Varchasva 2027 at IIM Lucknow | Fest & Events",
+    description: homeDescription,
     url: "/",
+    images: [{ url: "/opengraph-image.png", alt: "Manfest-Varchasva at IIM Lucknow" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Manfest-Varchasva 2027 | IIM Lucknow",
+    description: homeDescription,
+    images: ["/opengraph-image.png"],
   },
 };
 

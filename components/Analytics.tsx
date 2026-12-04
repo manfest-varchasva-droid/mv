@@ -2,6 +2,7 @@
 
 import Script from "next/script";
 import { useEffect } from "react";
+import { sponsorshipEvent } from "@/lib/sponsorship-events";
 
 export const GA_MEASUREMENT_ID = "G-P37DB2Q0K0";
 
@@ -27,6 +28,9 @@ export function Analytics() {
       const target = event.target as HTMLElement | null;
       const link = target?.closest("a") as HTMLAnchorElement | null;
       if (!link) return;
+
+      const sponsorAction = sponsorshipEvent(link.getAttribute("data-sponsorship-action"));
+      if (sponsorAction) trackEvent(sponsorAction.name, sponsorAction.params);
 
       const href = link.getAttribute("href") || "";
       const text = (link.textContent || "")
